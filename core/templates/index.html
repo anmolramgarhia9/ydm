@@ -1,0 +1,260 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>YMD — The Professional YouTube Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        neutral: { 50: '#fafafa', 100: '#f5f5f5', 200: '#e5e5e5', 800: '#262626', 900: '#171717', 950: '#0a0a0a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .pro-mesh {
+            background: radial-gradient(at 0% 0%, #f5f5f5 0%, transparent 50%), radial-gradient(at 100% 0%, #ffffff 0%, transparent 50%);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-neutral-900 font-sans selection:bg-black selection:text-white">
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 border-b border-neutral-100 bg-white/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-black flex items-center justify-center rounded-[6px] shadow-sm">
+                    <span class="material-symbols-outlined text-white text-[18px] font-bold"
+                        style="font-variation-settings: 'FILL' 1;">download</span>
+                </div>
+                <span class="font-black text-xl tracking-tighter">YMD</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-widest text-neutral-500">
+                <a href="#how-it-works" class="hover:text-black transition-colors">Platform</a>
+                <a href="#features" class="hover:text-black transition-colors">Features</a>
+                <a href="{% url 'login' %}" class="hover:text-black transition-colors">Sign in</a>
+            </div>
+            <a href="{% url 'register' %}"
+                class="h-10 px-6 bg-neutral-950 text-white text-xs font-black uppercase tracking-widest flex items-center rounded-full hover:bg-black transition-all active:scale-95">Get
+                Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pro-mesh relative overflow-hidden pt-24 pb-32">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col items-center text-center">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-[10px] font-black text-neutral-600 uppercase tracking-[0.2em] mb-10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-black"></span>
+                    High-Performance extraction
+                </div>
+
+                <h1
+                    class="text-6xl md:text-[88px] font-[900] tracking-[-0.06em] leading-[0.95] text-neutral-950 mb-10 max-w-4xl">
+                    The professional way<br />to download YouTube.
+                </h1>
+
+                <p class="text-xl text-neutral-500 mb-12 max-w-2xl font-medium leading-relaxed">
+                    Simple, fast, and secure extraction. Convert YouTube videos to <span class="text-black font-bold">4K
+                        MP4</span> or <span class="text-black font-bold">lossless MP3</span> instantly with our
+                    dedicated workspace.
+                </p>
+
+                <!-- Main Input CTA -->
+                <form id="hero-download-form" class="w-full max-w-2xl mt-4" onsubmit="handleDownload(event)">
+                    <div class="relative flex items-center bg-white border border-neutral-200 rounded-full shadow-2xl shadow-neutral-200/40 p-1.5 focus-within:border-neutral-900 transition-all">
+                        <div class="flex items-center pl-4 text-neutral-400">
+                            <span class="material-symbols-outlined text-[24px]">smart_display</span>
+                        </div>
+                        <input id="hero-url-input" type="url" name="url" placeholder="Paste YouTube link here..." required 
+                            class="flex-1 bg-transparent border-none text-neutral-900 text-base md:text-lg font-bold focus:ring-0 placeholder:text-neutral-200 px-3 outline-none min-w-0">
+                        <button type="submit" id="hero-download-btn" class="h-12 md:h-14 px-6 md:px-10 bg-neutral-950 hover:bg-black text-white font-black text-xs md:text-sm uppercase tracking-widest rounded-full transition-all flex items-center gap-2 shrink-0">
+                            Download
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Format Pills -->
+                <div class="mt-16 flex flex-wrap items-center justify-center gap-4 opacity-50">
+                    <div
+                        class="px-4 py-2 border border-neutral-200 rounded-full text-[10px] font-black uppercase tracking-widest">
+                        4K Ultra HD</div>
+                    <div
+                        class="px-4 py-2 border border-neutral-200 rounded-full text-[10px] font-black uppercase tracking-widest">
+                        8K Muxing</div>
+                    <div
+                        class="px-4 py-2 border border-neutral-200 rounded-full text-[10px] font-black uppercase tracking-widest">
+                        320kbps MP3</div>
+                    <div
+                        class="px-4 py-2 border border-neutral-200 rounded-full text-[10px] font-black uppercase tracking-widest">
+                        Concurrent</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specs -->
+    <section id="features" class="py-32 bg-neutral-50 border-y border-neutral-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <div class="flex flex-col gap-6">
+                    <div
+                        class="w-10 h-10 border border-neutral-200 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-neutral-900">terminal</span>
+                    </div>
+                    <h3 class="text-xl font-black text-neutral-950 uppercase tracking-tighter">Native Core</h3>
+                    <p class="text-neutral-500 font-medium leading-relaxed text-sm">Direct yt-dlp bindings bypass
+                        browser bottlenecks for maximum extraction throughput.</p>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <div
+                        class="w-10 h-10 border border-neutral-200 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-neutral-900">memory</span>
+                    </div>
+                    <h3 class="text-xl font-black text-neutral-950 uppercase tracking-tighter">Parallel Queues</h3>
+                    <p class="text-neutral-500 font-medium leading-relaxed text-sm">Process dozens of videos
+                        simultaneously with our advanced background worker system.</p>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <div
+                        class="w-10 h-10 border border-neutral-200 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-neutral-900">verified_user</span>
+                    </div>
+                    <h3 class="text-xl font-black text-neutral-950 uppercase tracking-tighter">Private Library</h3>
+                    <p class="text-neutral-500 font-medium leading-relaxed text-sm">Your download history is encrypted
+                        and synced across your secure workspace sessions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-32 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl md:text-7xl font-[900] tracking-[-0.06em] leading-none mb-12">Start your collection
+                today.</h2>
+            <a href="{% url 'register' %}"
+                class="inline-flex h-16 px-12 bg-neutral-950 text-white font-black text-sm uppercase tracking-widest items-center rounded-full hover:bg-black transition-all shadow-xl">
+                Create Account
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-neutral-100">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-black flex items-center justify-center rounded-sm">
+                    <span class="material-symbols-outlined text-white text-[12px] font-bold">download</span>
+                </div>
+                <span class="font-bold text-sm tracking-tight">YMD</span>
+            </div>
+            <p class="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-300">© 2024 YMD PRO ENGINE</p>
+            <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                <a href="#" class="hover:text-black transition-colors">Privacy</a>
+                <a href="#" class="hover:text-black transition-colors">Terms</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+<script>
+async function handleDownload(event) {
+    event.preventDefault();
+
+    const urlInput = document.getElementById('hero-url-input');
+    const btn = document.getElementById('hero-download-btn');
+    const youtubeUrl = urlInput.value.trim();
+
+    if (!youtubeUrl) return;
+
+    // Show loading state
+    btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Checking...</span>';
+    btn.disabled = true;
+
+    try {
+        // 1. Check if user is authenticated
+        const authResponse = await fetch('/api/accounts/auth/status/', {
+            method: 'GET',
+            credentials: 'include',
+        });
+        const authData = await authResponse.json();
+
+        if (!authData.authenticated) {
+            // Not logged in — send to login page, pass URL as param to restore after login
+            window.location.href = '/login/?next=/downloads/&url=' + encodeURIComponent(youtubeUrl);
+            return;
+        }
+
+        // 2. User is authenticated — validate & fetch metadata
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Analyzing...</span>';
+
+        // Fetch CSRF token first
+        const csrfResponse = await fetch('/api/accounts/csrf-token/', { credentials: 'include' });
+        const csrfData = await csrfResponse.json();
+        const csrfToken = csrfData.csrfToken || csrfData.csrf_token;
+
+        const validateResponse = await fetch('/api/youtube/validate/', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                ...(csrfToken && { 'X-CSRFToken': csrfToken }),
+            },
+            body: JSON.stringify({ url: youtubeUrl }),
+        });
+
+        if (!validateResponse.ok) {
+            // Invalid URL — show error on the button
+            btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">error</span><span>Invalid URL</span>';
+            btn.classList.add('bg-red-600');
+            btn.classList.remove('bg-neutral-950');
+            setTimeout(() => {
+                btn.innerHTML = 'Download <span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+                btn.classList.remove('bg-red-600');
+                btn.classList.add('bg-neutral-950');
+                btn.disabled = false;
+            }, 2500);
+            return;
+        }
+
+        const videoData = await validateResponse.json();
+
+        // 3. Store in sessionStorage — the downloads page JS reads 'youtubeData' and 'videoUrl'
+        sessionStorage.setItem('youtubeData', JSON.stringify(videoData));
+        sessionStorage.setItem('videoUrl', youtubeUrl);
+
+        // 4. Redirect to downloads workspace
+        window.location.href = '/downloads/';
+
+    } catch (error) {
+        console.error('Download flow error:', error);
+        // Fallback — just redirect with URL
+        window.location.href = '/login/';
+    }
+}
+</script>
+
+</html>

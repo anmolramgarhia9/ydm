@@ -1,0 +1,390 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>YMD - Account Settings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sidebar: '#111111',
+                        surface: '#ffffff',
+                        background: '#f9fafb',
+                        border: '#e5e7eb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+    </style>
+</head>
+
+<body class="h-screen flex font-sans overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-[260px] bg-gray-50 border-r border-gray-200 flex flex-col shrink-0 h-full relative z-20">
+        <!-- Logo Area -->
+        <div class="h-[100px] flex items-center px-6 gap-3 border-b border-gray-100">
+            <div class="w-8 h-8 rounded-md bg-black flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-white text-[16px]"
+                    style="font-variation-settings: 'FILL' 1;">download</span>
+            </div>
+            <div class="flex flex-col justify-center">
+                <h1 class="text-base font-bold tracking-tight leading-none mb-0.5 text-gray-900">YMD</h1>
+                <p class="text-[10px] text-gray-500 font-semibold tracking-widest uppercase">Workspace</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="px-4 py-6 flex-grow flex flex-col">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-3">Menu</p>
+            <nav class="flex flex-col gap-1">
+                <a href="{% url 'downloads' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:text-black hover:bg-gray-100 rounded-lg font-medium transition-all group">
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:text-gray-900 transition-colors">download</span>
+                    <span class="text-sm">Downloader</span>
+                </a>
+                <a href="{% url 'history' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:text-black hover:bg-gray-100 rounded-lg font-medium transition-all group">
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:text-gray-900 transition-colors">history</span>
+                    <span class="text-sm">History</span>
+                </a>
+                <a href="{% url 'profile' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 bg-white border border-gray-200 text-black rounded-lg font-semibold shadow-sm transition-all">
+                    <span class="material-symbols-outlined text-[20px] text-gray-900">settings</span>
+                    <span class="text-sm">Settings</span>
+                </a>
+            </nav>
+        </div>
+
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+        <!-- Header -->
+        <header class="h-[100px] px-10 flex flex-col justify-center shrink-0">
+            <div class="flex justify-between items-start w-full max-w-[1400px] mx-auto">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Account Settings</h2>
+                    <p class="text-sm text-gray-500 mt-1">Manage your account profile and security</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative group">
+                        <button
+                            class="flex items-center gap-2 px-3 py-1.5 border border-gray-200 rounded-full bg-white cursor-pointer hover:bg-gray-50 transition-colors">
+                            <div class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-700"
+                                id="header-initials-btn">U</div>
+                            <span class="material-symbols-outlined text-gray-400 text-[20px]">expand_more</span>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div
+                            class="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 transform origin-top-right scale-95 group-hover:scale-100">
+                            <a href="{% url 'profile' %}"
+                                class="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                                <span class="material-symbols-outlined text-[18px] text-gray-400">person</span>
+                                Profile Settings
+                            </a>
+                            <div class="h-px bg-gray-100 my-1"></div>
+                            <button id="downloads-logout-btn"
+                                class="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors text-left">
+                                <span class="material-symbols-outlined text-[18px] text-red-500">logout</span>
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Workspace -->
+        <div class="flex-1 overflow-y-auto px-10 pb-10">
+            <div class="max-w-[800px] mx-auto w-full flex flex-col gap-8">
+
+                <!-- Profile Card -->
+                <div
+                    class="card p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
+                    <div class="w-24 h-24 rounded-full bg-blue-50 flex items-center justify-center shadow-sm shrink-0">
+                        <span class="text-4xl font-black text-blue-600" id="user-initials">U</span>
+                    </div>
+                    <div class="pt-2">
+                        <p class="text-2xl font-bold text-gray-900" id="user-email">Loading...</p>
+                        <div class="flex items-center justify-center sm:justify-start gap-2 mt-2">
+                            <span class="material-symbols-outlined text-[18px] text-green-500" id="verified-icon"
+                                style="display:none">verified</span>
+                            <span class="text-sm font-medium text-gray-500" id="verified-status">Checking
+                                status...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Card -->
+                <div class="card overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 border-b border-gray-100 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-gray-500 text-[20px]">lock</span>
+                        <h3 class="font-bold text-gray-900 text-sm">Change Password</h3>
+                    </div>
+                    <div class="p-8 flex flex-col gap-5">
+                        <div id="password-success"
+                            class="hidden p-4 bg-green-50 text-green-700 rounded-lg text-sm font-bold border border-green-200 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                            Password changed successfully!
+                        </div>
+                        <div id="password-error"
+                            class="hidden p-4 bg-red-50 text-red-700 rounded-lg text-sm font-bold border border-red-200 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[20px]">error</span>
+                            <span id="password-error-text">Error message here</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Current
+                                Password</label>
+                            <input type="password" id="current-password" placeholder="••••••••"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">New
+                                Password</label>
+                            <input type="password" id="new-password" placeholder="••••••••"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Confirm
+                                New Password</label>
+                            <input type="password" id="confirm-password" placeholder="••••••••"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all" />
+                        </div>
+
+                        <button id="change-password-btn"
+                            class="w-full mt-2 py-3 bg-gray-900 hover:bg-black text-white rounded-lg font-bold text-sm transition-all shadow-sm flex justify-center items-center gap-2">
+                            Change Password
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Actions Card -->
+                <div class="card overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 border-b border-gray-100 flex items-center gap-3">
+                        <span class="material-symbols-outlined text-gray-500 text-[20px]">manage_accounts</span>
+                        <h3 class="font-bold text-gray-900 text-sm">Account Actions</h3>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-red-500 text-[24px]">logout</span>
+                                </div>
+                                <div class="text-center sm:text-left">
+                                    <p class="font-bold text-gray-900 text-base">Sign Out</p>
+                                    <p class="text-sm text-gray-500">Log out of your active session</p>
+                                </div>
+                            </div>
+                            <button id="logout-action-btn"
+                                class="w-full sm:w-auto px-6 py-2.5 bg-white border border-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200 rounded-lg font-bold text-sm text-gray-600 transition-colors">
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Get CSRF token from cookie
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        const csrftoken = getCookie('csrftoken');
+
+        // Fetch user info on page load
+        async function loadUserInfo() {
+            try {
+                const response = await fetch('/api/accounts/auth/status/', {
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.authenticated && data.user) {
+                        const email = data.user.email;
+                        document.getElementById('user-email').textContent = email;
+
+                        // Get initials from email
+                        const initials = email.substring(0, 2).toUpperCase();
+                        document.getElementById('user-initials').textContent = initials;
+                        const headerInitials = document.getElementById('header-initials');
+                        if (headerInitials) headerInitials.textContent = initials;
+
+                        // Show verification status
+                        if (data.user.is_verified) {
+                            document.getElementById('verified-icon').style.display = 'inline';
+                            document.getElementById('verified-status').textContent = 'Email verified';
+                        } else {
+                            document.getElementById('verified-status').textContent = 'Email not verified';
+                        }
+                    }
+                } else {
+                    window.location.href = '/login/';
+                }
+            } catch (error) {
+                console.error('Failed to load user info:', error);
+            }
+        }
+
+        // Change password handler
+        document.getElementById('change-password-btn').addEventListener('click', async function () {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            const successEl = document.getElementById('password-success');
+            const errorEl = document.getElementById('password-error');
+            const errorText = document.getElementById('password-error-text');
+
+            // Hide previous messages
+            successEl.classList.add('hidden');
+            errorEl.classList.add('hidden');
+
+            // Validation
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                errorText.textContent = 'All fields are required';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                errorText.textContent = 'New passwords do not match';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                errorText.textContent = 'Password must be at least 8 characters';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/accounts/change-password/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    successEl.classList.remove('hidden');
+                    // Clear form
+                    document.getElementById('current-password').value = '';
+                    document.getElementById('new-password').value = '';
+                    document.getElementById('confirm-password').value = '';
+                } else {
+                    errorText.textContent = data.error || data.errors?.new_password?.[0] || 'Failed to change password';
+                    errorEl.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorText.textContent = 'Network error. Please try again.';
+                errorEl.classList.remove('hidden');
+            }
+        });
+
+        // Logout handler
+        async function handleLogout() {
+            try {
+                await fetch('/api/accounts/logout/', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrftoken
+                    },
+                    credentials: 'include'
+                });
+                window.location.href = '/login/';
+            } catch (error) {
+                window.location.href = '/login/';
+            }
+        }
+
+        const logoutBtn = document.getElementById('logout-action-btn');
+        if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+        const headerLogoutBtn = document.getElementById('downloads-logout-btn');
+        if (headerLogoutBtn) headerLogoutBtn.addEventListener('click', handleLogout);
+
+        // Initialize
+        loadUserInfo();
+    </script>
+</body>
+
+</html>

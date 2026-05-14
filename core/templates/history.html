@@ -1,0 +1,284 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>YMD - Download History</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        sidebar: '#111111',
+                        surface: '#ffffff',
+                        background: '#f9fafb',
+                        border: '#e5e7eb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .history-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .history-card:hover {
+            border-color: #d1d5db;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Badge */
+        .badge {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+    </style>
+</head>
+
+<body class="h-screen flex font-sans overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-[260px] bg-gray-50 border-r border-gray-200 flex flex-col shrink-0 h-full relative z-20">
+        <!-- Logo Area -->
+        <div class="h-[100px] flex items-center px-6 gap-3 border-b border-gray-100">
+            <div class="w-8 h-8 rounded-md bg-black flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-white text-[16px]"
+                    style="font-variation-settings: 'FILL' 1;">download</span>
+            </div>
+            <div class="flex flex-col justify-center">
+                <h1 class="text-base font-bold tracking-tight leading-none mb-0.5 text-gray-900">YMD</h1>
+                <p class="text-[10px] text-gray-500 font-semibold tracking-widest uppercase">Workspace</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="px-4 py-6 flex-grow flex flex-col">
+            <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-3">Menu</p>
+            <nav class="flex flex-col gap-1">
+                <a href="{% url 'downloads' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:text-black hover:bg-gray-100 rounded-lg font-medium transition-all group">
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:text-gray-900 transition-colors">download</span>
+                    <span class="text-sm">Downloader</span>
+                </a>
+                <a href="{% url 'history' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 bg-white border border-gray-200 text-black rounded-lg font-semibold shadow-sm transition-all">
+                    <span class="material-symbols-outlined text-[20px] text-gray-900">history</span>
+                    <span class="text-sm">History</span>
+                </a>
+                <a href="{% url 'profile' %}"
+                    class="flex items-center gap-3 px-3 py-2.5 text-gray-500 hover:text-black hover:bg-gray-100 rounded-lg font-medium transition-all group">
+                    <span
+                        class="material-symbols-outlined text-[20px] group-hover:text-gray-900 transition-colors">settings</span>
+                    <span class="text-sm">Settings</span>
+                </a>
+            </nav>
+        </div>
+
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+        <!-- Header -->
+        <header class="h-[100px] px-10 flex flex-col justify-center shrink-0">
+            <div class="flex justify-between items-start w-full max-w-[1400px] mx-auto">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Download History</h2>
+                    <p class="text-sm text-gray-500 mt-1">View and manage your downloaded content</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative group">
+                        <button
+                            class="flex items-center gap-2 px-3 py-1.5 border border-gray-200 rounded-full bg-white cursor-pointer hover:bg-gray-50 transition-colors">
+                            <div class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-700"
+                                id="header-initials-btn">U</div>
+                            <span class="material-symbols-outlined text-gray-400 text-[20px]">expand_more</span>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div
+                            class="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 transform origin-top-right scale-95 group-hover:scale-100">
+                            <a href="{% url 'profile' %}"
+                                class="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                                <span class="material-symbols-outlined text-[18px] text-gray-400">person</span>
+                                Profile Settings
+                            </a>
+                            <div class="h-px bg-gray-100 my-1"></div>
+                            <button id="downloads-logout-btn"
+                                class="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors text-left">
+                                <span class="material-symbols-outlined text-[18px] text-red-500">logout</span>
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Workspace -->
+        <div class="flex-1 overflow-y-auto px-10 pb-10">
+            <div class="max-w-[1400px] mx-auto flex flex-col gap-8">
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card p-6 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs uppercase font-bold tracking-wider text-gray-500 mb-1">Total Downloads</p>
+                            <p class="text-3xl font-black text-gray-900" data-stat="total-downloads">0</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-blue-600 text-[24px]">download</span>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs uppercase font-bold tracking-wider text-gray-500 mb-1">This Month</p>
+                            <p class="text-3xl font-black text-gray-900" data-stat="downloads-month">0</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-green-600 text-[24px]">calendar_month</span>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs uppercase font-bold tracking-wider text-gray-500 mb-1">Storage Used</p>
+                            <p class="text-3xl font-black text-gray-900" data-stat="storage-used">0B</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-purple-600 text-[24px]">storage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters & List -->
+                <div class="card p-6 flex flex-col min-h-[500px]">
+                    <!-- Filters Toolbar -->
+                    <div
+                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-6 border-b border-gray-100">
+                        <div class="flex flex-wrap gap-2">
+                            <button data-filter="all"
+                                class="px-4 py-2 bg-gray-900 text-white border border-transparent rounded-lg text-sm font-semibold hover:bg-black transition-colors">
+                                All
+                            </button>
+                            <button data-filter="videos"
+                                class="px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-semibold hover:bg-gray-100 transition-colors">
+                                Videos
+                            </button>
+                            <button data-filter="audio"
+                                class="px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-semibold hover:bg-gray-100 transition-colors">
+                                Audio
+                            </button>
+                            <button data-filter="completed"
+                                class="px-4 py-2 bg-gray-50 text-gray-700 border border-gray-200 rounded-lg text-sm font-semibold hover:bg-gray-100 transition-colors">
+                                Completed
+                            </button>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button data-action="refresh"
+                                class="px-4 py-2 bg-white text-gray-700 border border-gray-200 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">refresh</span>
+                                Refresh
+                            </button>
+                            <button data-action="clear-history"
+                                class="px-4 py-2 bg-red-50 text-red-600 border border-red-100 rounded-lg text-sm font-semibold hover:bg-red-100 transition-colors flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                                Clear History
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- History List Container -->
+                    <div data-downloads-list class="grid grid-cols-1 gap-4 flex-grow content-start">
+                        <!-- Items rendered by JS -->
+                        <div class="text-center py-12">
+                            <div
+                                class="inline-block w-10 h-10 border-4 border-gray-100 border-t-gray-900 rounded-full animate-spin">
+                            </div>
+                            <p class="text-sm font-bold mt-4 text-gray-500">Loading downloads...</p>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div data-pagination class="mt-8 flex justify-center"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('downloads-logout-btn')?.addEventListener('click', async function (e) {
+            e.preventDefault();
+            try {
+                await fetch('/api/accounts/logout/', { method: 'POST', credentials: 'include' });
+                window.location.href = '/login/';
+            } catch (error) {
+                window.location.href = '/login/';
+            }
+        });
+    </script>
+
+    <script src="{% static 'js/history.js' %}"></script>
+</body>
+
+</html>
